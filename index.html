@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criterio Tech | Creación Digital Independiente, IA, 3D y Videojuegos</title>
+  <meta name="description" content="Espacio de creación digital independiente conducido por Marcelly. Análisis honesto de IA, Cine 3D, Videojuegos, Desarrollo de Apps y Actualidad Tech." />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <style>
+    :root {
+      --bg-main: #070e1a;
+      --bg-panel: #0d1729;
+      --bg-card: #111f36;
+      --bg-card-hover: #162846;
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --text-main: #f0f6fc;
+      --text-muted: #94a8c4;
+      --border-glow: rgba(0, 229, 255, 0.25);
+      --border-subtle: rgba(148, 168, 196, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* BARRA SUPERIOR */
+    header {
+      background: rgba(7, 14, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-glow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* PESTAÑAS PRINCIPALES */
+    .main-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(0, 229, 255, 0.08);
+      border-color: var(--border-glow);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(41, 121, 255, 0.22));
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
+    }
+
+    /* HERO / BANNER PANORÁMICO */
+    .hero-banner {
+      max-width: 1240px;
+      width: calc(100% - 2.5rem);
+      margin: 1.25rem auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: #08101c;
+    }
+
+    .banner-crop {
+      width: 100%;
+      aspect-ratio: 16 / 4.3;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-crop img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-bar {
+      background: var(--bg-panel);
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hero-bar p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-bar strong {
+      color: var(--text-main);
+    }
+
+    .yt-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #00c4db, #2979ff);
+      color: #04101f;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yt-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .category-title span {
+      color: var(--cyan);
+    }
+
+    .category-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 0.2rem;
+    }
+
+    /* SUBSECCIONES: NOTICIAS, TUTORIALES, OPINIONES */
+    .sub-tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-main);
+    }
+
+    .sub-btn.active {
+      background: var(--cyan);
+      color: #051120;
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+    }
+
+    /* GRILLA DE TARJETAS (VIDEOS Y ARTÍCULOS) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #091526, #102442);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .media-slot iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      position: absolute;
+      inset: 0;
+    }
+
+    .slot-badge {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid var(--border-glow);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .slot-hint {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.75rem 1.25rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner strong {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 720px) {
+      .banner-crop {
+        aspect-ratio: 16 / 6.2;
+      }
+      .hero-banner {
+        width: calc(100% - 1.5rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="seleccionarCategoria('IA')">
+        <img src="logo.jpeg" alt="Logo Criterio Tech" />
+        <div class="brand-text">
+          <span class="brand-title">CRITERIO <span>TECH</span></span>
+          <span class="brand-sub">Por Marcelly · Creación Independiente</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Categorías principales">
+        <button class="tab-btn active" data-cat="IA" onclick="seleccionarCategoria('IA')">IA</button>
+        <button class="tab-btn" data-cat="VideoJuegos" onclick="seleccionarCategoria('VideoJuegos')">VideoJuegos</button>
+        <button class="tab-btn" data-cat="Cine 3D" onclick="seleccionarCategoria('Cine 3D')">Cine 3D</button>
+        <button class="tab-btn" data-cat="APPS" onclick="seleccionarCategoria('APPS')">APPS</button>
+        <button class="tab-btn" data-cat="Tech" onclick="seleccionarCategoria('Tech')">Tech</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER DE PORTADA -->
+  <section class="hero-banner">
+    <div class="banner-crop">
+      <img src="banner.jpeg" alt="Banner Criterio Tech - 3D, IA, Desarrollo de Apps, Videojuegos" />
+    </div>
+    <div class="hero-bar">
+      <p><strong>Creación digital independiente y análisis honesto</strong> — Sin depender ciegamente de terceros.</p>
+      <a class="yt-cta" href="https://www.youtube.com" target="_blank" rel="noopener">▶ Canal de YouTube</a>
+    </div>
+  </section>
+
+  <!-- ÁREA DINÁMICA DE CATEGORÍAS Y SUBSECCIONES -->
+  <main>
+    <div class="category-header">
+      <div>
+        <h1 class="category-title" id="titulo-categoria">Categoría: <span>IA</span></h1>
+        <p class="category-desc" id="desc-categoria">Pruebas reales, flujos locales, ventajas, desventajas y análisis sin filtro sobre inteligencia artificial.</p>
+      </div>
+    </div>
+
+    <!-- SUBSECCIONES -->
+    <div class="sub-tabs" role="tablist" aria-label="Subsecciones">
+      <button class="sub-btn active" data-sub="Noticias" onclick="seleccionarSubseccion('Noticias')">Noticias</button>
+      <button class="sub-btn" data-sub="Tutoriales" onclick="seleccionarSubseccion('Tutoriales')">Tutoriales</button>
+      <button class="sub-btn" data-sub="Opiniones" onclick="seleccionarSubseccion('Opiniones')">Opiniones</button>
+    </div>
+
+    <!-- CONTENEDOR DE PUBLICACIONES -->
+    <section class="cards-grid" id="contenedor-tarjetas"></section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>CRITERIO TECH</strong> · Conducido por Marcelly · Construye proyectos propios con criterio propio.</div>
+      <div>Alojado de forma independiente en GitHub Pages</div>
+    </div>
+  </footer>
+
+  <script>
+    const DESCRIPCIONES = {
+      "IA": "Pruebas reales, flujos locales, ventajas, desventajas y análisis sin filtro sobre inteligencia artificial.",
+      "VideoJuegos": "Desarrollo independiente, mecánicas, motores gráficos y diseño de experiencias interactivas propias.",
+      "Cine 3D": "Animación, modelado, herramientas procedurales, cinemáticas en tiempo real y producción audiovisual.",
+      "APPS": "Desarrollo y autonomía: herramientas, scripts y aplicaciones para construir sin depender de grandes plataformas.",
+      "Tech": "Actualidad tecnológica, arquitectura de sistemas, hardware y análisis claro sobre fallos o caídas de la nube."
+    };
+
+    // AQUÍ IRÁN TUS VIDEOS DE YOUTUBE Y ENTRADAS REALES
+    const PUBLICACIONES = [
+      {
+        categoria: "IA",
+        subseccion: "Noticias",
+        titulo: "Espacio listo para tu primera noticia de IA",
+        fecha: "Próximamente",
+        resumen: "Aquí aparecerá tu video de YouTube incrustado o tu análisis escrito sobre novedades reales en inteligencia artificial.",
+        youtubeId: ""
+      },
+      {
+        categoria: "IA",
+        subseccion: "Tutoriales",
+        titulo: "Espacio listo para tu primer tutorial de IA",
+        fecha: "Próximamente",
+        resumen: "Flujos de trabajo paso a paso, herramientas locales y pruebas prácticas sin depender de suscripciones cerradas.",
+        youtubeId: ""
+      },
+      {
+        categoria: "IA",
+        subseccion: "Opiniones",
+        titulo: "Espacio listo para tu primera opinión sobre IA",
+        fecha: "Próximamente",
+        resumen: "Criterio propio sobre el rumbo de la IA, el oficio creativo y la autonomía del desarrollador independiente.",
+        youtubeId: ""
+      },
+      {
+        categoria: "VideoJuegos",
+        subseccion: "Noticias",
+        titulo: "Espacio listo para noticias de VideoJuegos",
+        fecha: "Próximamente",
+        resumen: "Novedades de motores gráficos, industria independiente y avances de desarrollo.",
+        youtubeId: ""
+      },
+      {
+        categoria: "VideoJuegos",
+        subseccion: "Tutoriales",
+        titulo: "Espacio listo para tutoriales de VideoJuegos",
+        fecha: "Próximamente",
+        resumen: "Procesos detrás de cámaras, optimización, lógica de juego y creación de escenarios.",
+        youtubeId: ""
+      },
+      {
+        categoria: "VideoJuegos",
+        subseccion: "Opiniones",
+        titulo: "Espacio listo para opiniones sobre VideoJuegos",
+        fecha: "Próximamente",
+        resumen: "Análisis honesto sobre diseño de videojuegos, narrativa y mecánicas con propósito.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Cine 3D",
+        subseccion: "Noticias",
+        titulo: "Espacio listo para noticias de Cine 3D",
+        fecha: "Próximamente",
+        resumen: "Actualizaciones en animación 3D, renderizado en tiempo real y producción independiente.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Cine 3D",
+        subseccion: "Tutoriales",
+        titulo: "Espacio listo para tutoriales de Cine 3D",
+        fecha: "Próximamente",
+        resumen: "Flujos en Blender, Unreal Engine, iluminación, cámaras y narrativa visual.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Cine 3D",
+        subseccion: "Opiniones",
+        titulo: "Espacio listo para opiniones de Cine 3D",
+        fecha: "Próximamente",
+        resumen: "Reflexiones sobre dirección audiovisual, oficio artesanal frente a los atajos automáticos y estética 3D.",
+        youtubeId: ""
+      },
+      {
+        categoria: "APPS",
+        subseccion: "Noticias",
+        titulo: "Espacio listo para noticias de APPS",
+        fecha: "Próximamente",
+        resumen: "Software libre, utilidades prácticas y herramientas que sí aportan valor real.",
+        youtubeId: ""
+      },
+      {
+        categoria: "APPS",
+        subseccion: "Tutoriales",
+        titulo: "Espacio listo para tutoriales de APPS",
+        fecha: "Próximamente",
+        resumen: "Cómo crear tus propias utilidades, automatizaciones y sistemas desde cero.",
+        youtubeId: ""
+      },
+      {
+        categoria: "APPS",
+        subseccion: "Opiniones",
+        titulo: "Espacio listo para opiniones sobre APPS",
+        fecha: "Próximamente",
+        resumen: "Por qué construir tus propias herramientas te libera de bloqueos y cobros recurrentes.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Tech",
+        subseccion: "Noticias",
+        titulo: "Espacio listo para noticias Tech",
+        fecha: "Próximamente",
+        resumen: "Cobertura clara sobre fallos de sistemas, caídas de la nube y movimientos clave del sector.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Tech",
+        subseccion: "Tutoriales",
+        titulo: "Espacio listo para tutoriales Tech",
+        fecha: "Próximamente",
+        resumen: "Configuración de equipos, optimización de estaciones de trabajo y buenas prácticas.",
+        youtubeId: ""
+      },
+      {
+        categoria: "Tech",
+        subseccion: "Opiniones",
+        titulo: "Espacio listo para opiniones Tech",
+        fecha: "Próximamente",
+        resumen: "Lectura crítica sobre soberanía digital, privacidad y tecnología con criterio.",
+        youtubeId: ""
+      }
+    ];
+
+    let categoriaActual = "IA";
+    let subseccionActual = "Noticias";
+
+    function seleccionarCategoria(cat) {
+      categoriaActual = cat;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      document.getElementById("titulo-categoria").innerHTML = `Categoría: <span>${cat}</span>`;
+      document.getElementById("desc-categoria").textContent = DESCRIPCIONES[cat] || "";
+      renderizarTarjetas();
+    }
+
+    function seleccionarSubseccion(sub) {
+      subseccionActual = sub;
+      document.querySelectorAll(".sub-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sub === sub);
+      });
+      renderizarTarjetas();
+    }
+
+    function renderizarTarjetas() {
+      const contenedor = document.getElementById("contenedor-tarjetas");
+      const filtradas = PUBLICACIONES.filter(
+        item => item.categoria === categoriaActual && item.subseccion === subseccionActual
+      );
+
+      contenedor.innerHTML = filtradas.map(item => {
+        const mediaHtml = item.youtubeId
+          ? `<iframe src="https://www.youtube.com/embed/${item.youtubeId}" title="${item.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+          : `<span class="slot-badge">${item.categoria} · ${item.subseccion}</span>
+             <span class="slot-hint">Espacio reservado para video de YouTube o imagen</span>`;
+
+        return `
+          <article class="card">
+            <div class="media-slot">${mediaHtml}</div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${item.subseccion}</span>
+                <span>${item.fecha}</span>
+              </div>
+              <h2 class="card-title">${item.titulo}</h2>
+              <p class="card-excerpt">${item.resumen}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderizarTarjetas();
+  </script>
+</body>
+</html>
